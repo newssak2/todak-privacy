@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>토닥 - 수유·기저귀·수면 육아 기록</title>
+<meta name="description" content="한 손으로, 큰 버튼 한 번. 수유·기저귀·수면 기록, 울음 모니터, 출산가방 체크리스트.">
+<meta property="og:title" content="토닥 - 수유·기저귀·수면 육아 기록">
+<meta property="og:description" content="안드로이드·아이폰 모두 OK · 눌러서 바로 시작해요">
+<meta property="og:image" content="https://newssak2.github.io/todak-privacy/app/apple-touch-icon.png">
+<meta property="og:url" content="https://newssak2.github.io/todak-privacy/get/">
+<link rel="icon" href="../app/apple-touch-icon.png">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+         background: #FBF6F1; color: #3A2E2A; display: flex; justify-content: center; }
+  main { width: 100%; max-width: 440px; padding: 36px 22px 40px; text-align: center; }
+  .icon { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  h1 { font-size: 26px; margin: 16px 0 4px; }
+  .sub { color: #8A7A72; margin: 0 0 26px; font-size: 15px; line-height: 1.5; }
+  .btn { display: block; padding: 17px; border-radius: 16px; font-size: 18px; font-weight: 800;
+         text-decoration: none; margin: 10px 0; }
+  .primary { background: #E8836B; color: #fff; }
+  .ghost { background: #fff; color: #3A2E2A; border: 1.5px solid #EADFD8; }
+  .card { background: #fff; border: 1.5px solid #EADFD8; border-radius: 18px; padding: 18px; text-align: left; margin-top: 18px; }
+  .card h2 { font-size: 17px; margin: 0 0 10px; }
+  ol { margin: 0; padding-left: 22px; line-height: 1.9; font-size: 16px; }
+  .warn { background: #FFF1D6; border-color: #F2D49A; }
+  .small { color: #8A7A72; font-size: 13px; margin-top: 22px; line-height: 1.6; }
+  .hide { display: none; }
+  b.em { color: #E8836B; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="../app/apple-touch-icon.png" alt="토닥 아이콘">
+  <h1>토닥</h1>
+  <p class="sub">수유·기저귀·수면을 한 손으로 기록해요<br>울음 모니터 · 출산가방 체크리스트</p>
+
+  <!-- 안드로이드 -->
+  <section id="android" class="hide">
+    <a class="btn primary" id="playBtn" href="https://play.google.com/store/apps/details?id=com.rosalabs.todak">플레이스토어에서 설치</a>
+    <p class="small">플레이스토어가 바로 열리지 않으면 위 버튼을 눌러 주세요.</p>
+  </section>
+
+  <!-- 아이폰: 카톡·인스타 등 앱 안 브라우저 -->
+  <section id="iosInApp" class="hide">
+    <div class="card warn">
+      <h2>⚠️ 사파리에서 열어 주세요</h2>
+      <ol>
+        <li>오른쪽 아래(또는 위) <b>⋯ / 공유</b> 버튼</li>
+        <li><b>「Safari로 열기」</b> 또는 <b>「기본 브라우저로 열기」</b></li>
+      </ol>
+    </div>
+    <a class="btn ghost" id="copyBtn" href="#">주소 복사하기</a>
+  </section>
+
+  <!-- 아이폰: 사파리 -->
+  <section id="ios" class="hide">
+    <a class="btn primary" href="../app/">토닥 열기</a>
+    <div class="card">
+      <h2>🍎 앱처럼 쓰려면 (한 번만)</h2>
+      <ol>
+        <li>위 <b>「토닥 열기」</b>를 눌러요</li>
+        <li>화면 아래 <b>공유 버튼 ⬆︎</b></li>
+        <li><b class="em">「홈 화면에 추가」</b> → 추가</li>
+      </ol>
+      <p class="small" style="margin-top:10px">홈 화면의 토닥 아이콘으로 열면 앱처럼 전체 화면으로 써요. 아이폰은 아직 앱스토어판이 없어 이렇게 써요.</p>
+    </div>
+  </section>
+
+  <!-- 컴퓨터 등 -->
+  <section id="other" class="hide">
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.rosalabs.todak">📱 안드로이드: 플레이스토어</a>
+    <a class="btn ghost" href="../app/">🍎 아이폰·컴퓨터: 웹에서 열기</a>
+    <p class="small">폰에서 이 주소를 열면 폰에 맞는 곳으로 안내해 드려요.</p>
+  </section>
+
+  <p class="small">기록은 폰에 저장되고, 로그인하면 가족과 함께 볼 수 있어요.</p>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  // 시험용: ?as=android | ios | kakao
+  var as = (location.search.match(/as=(\w+)/) || [])[1];
+  if (as === 'android') ua = 'Android'; else if (as === 'ios') ua = 'iPhone'; else if (as === 'kakao') ua = 'iPhone KAKAOTALK';
+  var here = 'https://newssak2.github.io/todak-privacy/get/';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|NAVER|Line\/|DaumApps|everytimeApp|BAND/i.test(ua);
+  var show = function (id) { document.getElementById(id).classList.remove('hide'); };
+
+  if (isAndroid) {
+    show('android');
+    // 플레이스토어 앱으로 바로 (안 되면 버튼)
+    setTimeout(function () { location.href = 'market://details?id=com.rosalabs.todak'; }, 300);
+  } else if (isIOS && inApp) {
+    show('iosInApp');
+    // 카카오톡은 사파리로 바로 넘길 수 있다
+    if (/KAKAOTALK/i.test(ua)) {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(here);
+    }
+    document.getElementById('copyBtn').onclick = function (e) {
+      e.preventDefault();
+      var done = function () { e.target.textContent = '복사했어요 · 사파리 주소창에 붙여 넣기'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(here).then(done, function () { prompt('주소를 복사해 주세요', here); });
+      else prompt('주소를 복사해 주세요', here);
+    };
+  } else if (isIOS) {
+    show('ios');
+  } else {
+    show('other');
+  }
+})();
+</script>
+</body>
+</html>
